@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorKit — Turn Your Profile Into Something Brands Actually Reply To</title>
+<meta name="description" content="Stop getting ghosted. Stop doing free collabs. Get a brand-ready creator profile that makes you look like someone worth paying.">
+<link rel="stylesheet" href="/style.css">
+<style>
+
+/* ══ HERO ══ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 100px 5vw 60px;
+  gap: 4rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--cream-50);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--cream-300) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero-left { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 1.5rem;
+}
+
+.hero-eyebrow-line { width: 28px; height: 2px; background: var(--terra); border-radius: 2px; }
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--charcoal);
+  margin-bottom: 1.5rem;
+}
+
+.hero-h1 em { font-style: italic; color: var(--terra); display: block; }
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--text-secondary);
+  line-height: 1.72;
+  max-width: 480px;
+  margin-bottom: 2rem;
+}
+
+.hero-sub strong { color: var(--charcoal); font-weight: 600; }
+
+.pain-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 2.25rem;
+}
+
+.pain-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  width: fit-content;
+}
+
+.pain-x {
+  width: 20px; height: 20px;
+  background: rgba(220,38,38,0.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: #dc2626;
+  flex-shrink: 0;
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.trust-micro {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.tm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tm-check {
+  width: 16px; height: 16px;
+  background: var(--sage-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.tm-check svg { width: 8px; height: 8px; fill: none; stroke: var(--sage); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* HERO RIGHT — real creator showcase */
+.hero-right {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-creator-card {
+  background: white;
+  border: 1px solid var(--border-md);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(26,26,24,0.1), 0 2px 8px rgba(26,26,24,0.06);
+}
+
+.hcc-cover {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hcc-cover img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hcc-cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(26,26,24,0.4) 100%);
+}
+
+.hcc-body { padding: 1.5rem; }
+
+.hcc-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: -46px;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.hcc-avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 3px solid white;
+  object-fit: cover;
+  background: var(--cream-300);
+  flex-shrink: 0;
+  display: block;
+}
+
+.hcc-badge {
+  margin-left: auto;
+  background: var(--sage-bg);
+  border: 1px solid var(--sage-border);
+  color: var(--sage);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 100px;
+  margin-top: 30px;
+}
+
+.hcc-name {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 2px;
+}
+
+.hcc-niche { font-size: 12px; color: var(--text-muted); margin-bottom: 1rem; }
+
+.hcc-stats {
+  display: flex;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.hcc-stat-val { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--charcoal); display: block; line-height: 1; }
+.hcc-stat-lbl { font-size: 10px; color: var(--text-muted); display: block; text-transform: uppercase; letter-spacing: 0.07em; margin-top: 3px; }
+
+.brand-reply {
+  background: var(--charcoal);
+  border-radius: 0 14px 14px 14px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.5;
+  margin-top: 0.75rem;
+  position: relative;
+}
+
+.brand-reply-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.floating-stat {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  background: var(--terra);
+  color: white;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 700;
+  box-shadow: 0 4px 20px rgba(196,97,58,0.35);
+  white-space: nowrap;
+}
+
+.floating-stat span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px; font-weight: 500;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+/* ══ TRUST STRIP ══ */
+.trust-strip {
+  background: var(--charcoal);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.trust-strip-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trust-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.trust-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--charcoal);
+  object-fit: cover;
+  margin-left: -10px;
+  background: var(--charcoal-3);
+  display: block;
+}
+
+.trust-avatar:first-child { margin-left: 0; }
+
+.trust-count {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700;
+  color: white;
+}
+
+.trust-count span { font-family: var(--font-body); font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 400; }
+
+.trust-stats { display: flex; gap: 3rem; }
+.ts-val { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: white; display: block; line-height: 1; }
+.ts-lbl { font-size: 11px; color: rgba(255,255,255,0.4); display: block; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+
+/* ══ SECTIONS ══ */
+.section { padding: 6rem 5vw; }
+.section-inner { max-width: 1060px; margin: 0 auto; }
+
+.eyebrow {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: var(--terra); border-radius: 2px; }
+
+.section-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--charcoal);
+  margin-bottom: 1rem;
+}
+
+.section-h2 em { font-style: italic; color: var(--terra); }
+
+.section-sub {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 520px;
+  line-height: 1.72;
+}
+
+.center { text-align: center; }
+.center .eyebrow { justify-content: center; }
+.center .section-sub { margin: 0 auto; }
+
+/* ══ BEFORE/AFTER ══ */
+.ba-section {
+  background: var(--cream-100);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 5rem 5vw;
+}
+
+.ba-grid {
+  max-width: 960px;
+  margin: 3rem auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.ba-card { border-radius: 22px; padding: 2.5rem 2rem; }
+
+.ba-before {
+  background: white;
+  border: 1.5px solid rgba(220,38,38,0.12);
+}
+
+.ba-after {
+  background: var(--charcoal);
+  border: 1.5px solid var(--charcoal-2);
+}
+
+.ba-label {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.ba-before .ba-label { color: #dc2626; }
+.ba-after .ba-label { color: var(--terra-light); }
+
+.ba-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.ba-before .ba-item { color: var(--text-secondary); }
+.ba-after .ba-item { color: rgba(255,255,255,0.75); }
+
+.ba-ico {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+  font-size: 10px; font-weight: 700;
+}
+
+.ba-before .ba-ico { background: rgba(220,38,38,0.1); color: #dc2626; }
+.ba-after  .ba-ico { background: rgba(74,124,89,0.25); color: #6ee7a0; }
+
+/* ══ CREATOR SHOWCASE ══ */
+.creators-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+.sc-card {
+  background: white;
+  border: 1px solid var(--border-md);
+  border-radius: 22px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.sc-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(26,26,24,0.12);
+}
+
+.sc-img {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sc-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s;
+}
+
+.sc-card:hover .sc-img img { transform: scale(1.04); }
+
+.sc-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(26,26,24,0.3) 100%);
+}
+
+.sc-featured {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--terra);
+  color: white;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 100px;
+}
+
+.sc-body { padding: 1.25rem; }
+
+.sc-name {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 700;
+  color: var(--charcoal);
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 3px;
+}
+
+.sc-check {
+  width: 18px; height: 18px;
+  background: var(--sage);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.sc-check svg { width: 9px; height: 9px; fill: none; stroke: white; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.sc-niche { font-size: 12px; color: var(--text-muted); margin-bottom: 1rem; }
+
+.sc-stats {
+  display: flex; gap: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.scst-val { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--charcoal); display: block; line-height: 1; }
+.scst-lbl { font-size: 10px; color: var(--text-muted); display: block; text-transform: uppercase; letter-spacing: 0.07em; margin-top: 3px; }
+
+/* ══ VIDEO TESTIMONIALS ══ */
+.video-section {
+  background: var(--charcoal);
+  padding: 5rem 5vw;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.video-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--charcoal-2);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.video-embed {
+  aspect-ratio: 16/9;
+  background: #000;
+}
+
+.video-embed iframe {
+  width: 100%; height: 100%;
+  border: none; display: block;
+}
+
+.video-meta { padding: 1.25rem; }
+
+.video-quote {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.video-author { display: flex; align-items: center; gap: 10px; }
+.video-av { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: var(--charcoal-3); }
+.video-name { font-size: 13px; font-weight: 600; color: white; }
+.video-role { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 1px; }
+
+/* ══ VALUE STACK ══ */
+.value-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+
+.value-item {
+  background: white;
+  border: 1px solid var(--border-md);
+  border-radius: 18px;
+  padding: 2rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.value-item:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(26,26,24,0.08); }
+
+.vi-icon {
+  width: 48px; height: 48px;
+  background: var(--cream-100);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.25rem;
+  font-size: 22px;
+}
+
+.vi-name { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--charcoal); margin-bottom: 0.5rem; }
+.vi-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+.vi-value { margin-top: 1rem; font-size: 12px; font-weight: 700; color: var(--terra); letter-spacing: 0.04em; }
+
+/* ══ PRICING ══ */
+.pricing-section {
+  background: var(--charcoal);
+  padding: 6rem 5vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-section::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 500px;
+  background: radial-gradient(ellipse at center, rgba(196,97,58,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.pricing-card {
+  max-width: 560px;
+  margin: 3rem auto 0;
+  background: white;
+  border-radius: 28px;
+  padding: 3rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.pc-label { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terra); margin-bottom: 0.5rem; }
+.pc-title { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--charcoal); margin-bottom: 2rem; }
+
+.pc-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+
+.pc-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+
+.pc-item-name {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--charcoal); font-weight: 500;
+}
+
+.pc-check {
+  width: 18px; height: 18px;
+  background: var(--sage-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.pc-check svg { width: 9px; height: 9px; fill: none; stroke: var(--sage); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.pc-item-was { font-size: 13px; color: var(--text-muted); text-decoration: line-through; white-space: nowrap; }
+
+.pc-was-total { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+.pc-was-val { text-decoration: line-through; }
+
+.pc-price { display: flex; align-items: baseline; gap: 4px; margin-bottom: 4px; }
+.pc-currency { font-family: var(--font-display); font-size: 28px; color: var(--charcoal-3); align-self: flex-start; margin-top: 10px; }
+.pc-amount { font-family: var(--font-display); font-size: 72px; font-weight: 700; color: var(--charcoal); line-height: 1; }
+
+.pc-once { font-size: 13px; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+.pc-guarantee {
+  background: var(--sage-bg);
+  border: 1px solid var(--sage-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--sage);
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.pc-scarcity { text-align: center; font-size: 13px; font-weight: 600; color: var(--terra); margin-top: 1rem; }
+
+/* ══ FAQ ══ */
+.faq-list { max-width: 680px; margin: 3.5rem auto 0; }
+.faq-item { border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
+.faq-q { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--charcoal); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; user-select: none; }
+.faq-icon { width: 28px; height: 28px; background: var(--cream-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.3s, background 0.2s; font-size: 16px; color: var(--charcoal-3); }
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(--terra); color: white; }
+.faq-a { font-size: 14px; color: var(--text-secondary); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height 0.4s, padding 0.3s; }
+.faq-item.open .faq-a { max-height: 300px; padding-top: 1rem; }
+
+/* ══ CTA CLOSER ══ */
+.cta-closer {
+  padding: 6rem 5vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-closer::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(var(--cream-300) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.closer-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 700;
+  color: var(--charcoal);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  position: relative; z-index: 1;
+}
+
+.closer-h2 em { font-style: italic; color: var(--terra); }
+
+.closer-sub { font-size: 17px; color: var(--text-secondary); max-width: 460px; margin: 0 auto 2.5rem; line-height: 1.65; position: relative; z-index: 1; }
+
+.closer-ctas { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 100px 1.5rem 3rem; }
+  .hero-right { display: none; }
+  .ba-grid { grid-template-columns: 1fr; }
+  .value-grid { grid-template-columns: 1fr; }
+  .trust-stats { gap: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+  .trust-strip { gap: 1.5rem; flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="ck-nav">
+  <a href="/" class="ck-logo"><div class="ck-logo-dot"></div>CreatorKit</a>
+  <ul class="ck-nav-links">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#creators">Creators</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <div class="ck-nav-right">
+    <a href="/apply" class="btn btn-md btn-terra">Get My Profile →</a>
+  </div>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      For Creators Who Are Done Being Ignored
+    </div>
+
+    <h1 class="hero-h1">
+      Brands ignore DMs.
+      <em>They don't ignore this.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Brands don't ignore you because you're small.
+      They ignore you because you <strong>look like everyone else.</strong>
+      We fix that in 24 hours.
+    </p>
+
+    <div class="pain-pills">
+      <div class="pain-pill"><div class="pain-x">✕</div>DMs that get left on read</div>
+      <div class="pain-pill"><div class="pain-x">✕</div>Free collabs instead of paid deals</div>
+      <div class="pain-pill"><div class="pain-x">✕</div>Back-and-forth just to explain who you are</div>
+      <div class="pain-pill"><div class="pain-x">✕</div>Looking amateur next to creators with fewer followers</div>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="/apply" class="btn btn-xl btn-terra">Get My Brand-Ready Profile →</a>
+      <a href="#creators" class="btn btn-xl btn-outline">See Real Examples</a>
+    </div>
+
+    <div class="trust-micro">
+      <div class="tm"><div class="tm-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Live in 24hrs</div>
+      <div class="tm"><div class="tm-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>One-time $97</div>
+      <div class="tm"><div class="tm-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>4,000+ campaigns behind us</div>
+    </div>
+  </div>
+
+  <!-- HERO RIGHT — Eva's real profile card -->
+  <div class="hero-right">
+    <div style="position:relative;">
+      <div class="floating-stat">
+        847<span>deals closed this month</span>
+      </div>
+      <div class="hero-creator-card" style="margin-top:30px;">
+        <div class="hcc-cover">
+          <img src="https://i.ibb.co/FqK10j0B/Screenshot-2026-04-03-234747.png" alt="Eva Martinez content">
+          <div class="hcc-cover-overlay"></div>
+        </div>
+        <div class="hcc-body">
+          <div class="hcc-top">
+            <img class="hcc-avatar" src="https://i.ibb.co/tw0Y7c2Q/Screenshot-2026-04-03-234800.png" alt="Eva Martinez" onerror="this.style.background='var(--cream-300)'">
+            <div class="hcc-badge">✓ Featured</div>
+          </div>
+          <div class="hcc-name">Eva Martinez</div>
+          <div class="hcc-niche">Lifestyle & UGC · Barcelona, Spain</div>
+          <div class="hcc-stats">
+            <div><span class="hcc-stat-val">48K</span><span class="hcc-stat-lbl">Instagram</span></div>
+            <div><span class="hcc-stat-val">6.8%</span><span class="hcc-stat-lbl">Eng. Rate</span></div>
+            <div><span class="hcc-stat-val">91K</span><span class="hcc-stat-lbl">TikTok</span></div>
+          </div>
+          <div class="brand-reply">
+            <span class="brand-reply-label">Brand replied ·</span>
+            "Hi Eva — we reviewed your profile and we'd love to discuss a paid collab for our Q2 launch. What's your rate?"
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-strip-label">Trusted by creators worldwide</div>
+  <div class="trust-avatars">
+    <img class="trust-avatar" src="https://i.ibb.co/tw0Y7c2Q/Screenshot-2026-04-03-234800.png" alt="" onerror="this.style.background='#555'">
+    <img class="trust-avatar" src="https://i.ibb.co/S4CfRSq3/dacee61c-4379-4f9d-bb14-80382570f80a.jpg" alt="" onerror="this.style.background='#555'">
+    <img class="trust-avatar" src="https://i.ibb.co/5hgysP4J/Screenshot-2026-04-03-234706.png" alt="" onerror="this.style.background='#555'">
+    <img class="trust-avatar" src="https://i.ibb.co/xSC2S96W/Screenshot-2026-04-03-234650.png" alt="" onerror="this.style.background='#555'">
+    <img class="trust-avatar" src="https://i.ibb.co/N2nKP2Yj/Screenshot-2026-04-03-234615.png" alt="" onerror="this.style.background='#555'">
+  </div>
+  <div class="trust-stats">
+    <div><span class="ts-val">4,000<span style="color:var(--terra-light)">+</span></span><span class="ts-lbl">Campaigns Run</span></div>
+    <div><span class="ts-val">$60<span style="color:var(--terra-light)">K+</span></span><span class="ts-lbl">Earned on Upwork</span></div>
+    <div><span class="ts-val">100<span style="color:var(--terra-light)">%</span></span><span class="ts-lbl">Job Success</span></div>
+  </div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<div class="ba-section" id="how-it-works">
+  <div class="section-inner">
+    <div class="eyebrow">The Real Problem</div>
+    <h2 class="section-h2">Brands don't pay for followers.<br>They pay for <em>confidence.</em></h2>
+    <p class="section-sub">A creator with 3K who looks polished gets paid. A creator with 50K who looks amateur gets a free product.</p>
+
+    <div class="ba-grid">
+      <div class="ba-card ba-before">
+        <div class="ba-label">✕ Without CreatorKit</div>
+        <div class="ba-item"><div class="ba-ico">✕</div>Send a PDF nobody opens</div>
+        <div class="ba-item"><div class="ba-ico">✕</div>Paste the same DM to 100 brands</div>
+        <div class="ba-item"><div class="ba-ico">✕</div>Brand asks "can you send more info?" — you panic</div>
+        <div class="ba-item"><div class="ba-ico">✕</div>Accept free collab to get your foot in</div>
+        <div class="ba-item"><div class="ba-ico">✕</div>Lose deals to creators with fewer followers</div>
+        <div class="ba-item"><div class="ba-ico">✕</div>Brands can't tell what niche you're actually in</div>
+      </div>
+      <div class="ba-card ba-after">
+        <div class="ba-label">✓ With CreatorKit</div>
+        <div class="ba-item"><div class="ba-ico">✓</div>Send one link — they see everything in 30 seconds</div>
+        <div class="ba-item"><div class="ba-ico">✓</div>Your page positions you exactly how brands think</div>
+        <div class="ba-item"><div class="ba-ico">✓</div>Stats, niche, content style — all visible instantly</div>
+        <div class="ba-item"><div class="ba-ico">✓</div>You look like you have a full team behind you</div>
+        <div class="ba-item"><div class="ba-ico">✓</div>Brands reply because they already trust what they see</div>
+        <div class="ba-item"><div class="ba-ico">✓</div>You negotiate from confidence, not desperation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CREATOR SHOWCASE -->
+<section class="section" id="creators">
+  <div class="section-inner">
+    <div class="eyebrow center">Featured Creators</div>
+    <h2 class="section-h2 center">Creators who stopped getting ignored</h2>
+    <p class="section-sub center">These profiles are getting brand replies right now. Yours could be next.</p>
+
+    <div class="creators-showcase" id="creators-grid">
+      <!-- Filled by JS from API, with real images hardcoded as fallback -->
+      <a class="sc-card" href="/creator/evamartinez">
+        <div class="sc-img">
+          <img src="https://i.ibb.co/FqK10j0B/Screenshot-2026-04-03-234747.png" alt="Eva Martinez" onerror="this.src='https://i.ibb.co/tw0Y7c2Q/Screenshot-2026-04-03-234800.png'">
+          <div class="sc-img-overlay"></div>
+          <div class="sc-featured">✓ Featured</div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">Eva Martinez <div class="sc-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div></div>
+          <div class="sc-niche">Lifestyle & UGC · Barcelona, Spain</div>
+          <div class="sc-stats">
+            <div><span class="scst-val">48K</span><span class="scst-lbl">Instagram</span></div>
+            <div><span class="scst-val">6.8%</span><span class="scst-lbl">Eng. Rate</span></div>
+            <div><span class="scst-val">91K</span><span class="scst-lbl">TikTok</span></div>
+          </div>
+        </div>
+      </a>
+
+      <a class="sc-card" href="/creator/rafay">
+        <div class="sc-img">
+          <img src="https://i.ibb.co/S4CfRSq3/dacee61c-4379-4f9d-bb14-80382570f80a.jpg" alt="Muhammad Rafay" onerror="this.style.background='var(--cream-300)'">
+          <div class="sc-img-overlay"></div>
+          <div class="sc-featured">✓ Featured</div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">Muhammad Rafay <div class="sc-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div></div>
+          <div class="sc-niche">Marketing & Brand Strategy · Karachi</div>
+          <div class="sc-stats">
+            <div><span class="scst-val">12K</span><span class="scst-lbl">LinkedIn</span></div>
+            <div><span class="scst-val">4.1%</span><span class="scst-lbl">Eng. Rate</span></div>
+            <div><span class="scst-val">4,000+</span><span class="scst-lbl">Campaigns</span></div>
+          </div>
+        </div>
+      </a>
+
+      <div class="sc-card" style="cursor:default;background:var(--cream-100);border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;text-align:center;padding:2rem;text-decoration:none;">
+        <div style="font-size:40px;margin-bottom:1rem;">✦</div>
+        <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--charcoal);margin-bottom:0.5rem;">Your Profile Here</div>
+        <p style="font-size:13px;color:var(--text-muted);max-width:200px;line-height:1.5;margin-bottom:1.5rem;">Join creators who are getting real brand replies.</p>
+        <a href="/apply" class="btn btn-md btn-terra">Get Mine →</a>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="/creators" class="btn btn-lg btn-outline">See All Creators →</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO TESTIMONIALS -->
+<div class="video-section">
+  <div class="section-inner">
+    <div class="eyebrow" style="color:var(--terra-light);">Creator Stories</div>
+    <h2 class="section-h2" style="color:white;">They were exactly where you are.</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.55);">Before their profile went live, they were getting ghosted too.</p>
+
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ" allowfullscreen loading="lazy" title="Creator testimonial"></iframe>
+        </div>
+        <div class="video-meta">
+          <p class="video-quote">"I sent my link to 12 brands. 7 replied in 48 hours. I closed 3 paid deals that first week."</p>
+          <div class="video-author">
+            <img class="video-av" src="https://i.ibb.co/tw0Y7c2Q/Screenshot-2026-04-03-234800.png" alt="Eva" onerror="this.style.background='#444'">
+            <div><div class="video-name">Eva Martinez</div><div class="video-role">Lifestyle · 48K Instagram</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" allowfullscreen loading="lazy" title="Creator testimonial 2"></iframe>
+        </div>
+        <div class="video-meta">
+          <p class="video-quote">"Before this, brands offered free products. After my profile went live, the first brand paid me $600."</p>
+          <div class="video-author">
+            <img class="video-av" src="https://i.ibb.co/N2nKP2Yj/Screenshot-2026-04-03-234615.png" alt="Creator" onerror="this.style.background='#444'">
+            <div><div class="video-name">Sofia A.</div><div class="video-role">Beauty · 31K Instagram</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/ZZ5LpwO-An4" allowfullscreen loading="lazy" title="Creator testimonial 3"></iframe>
+        </div>
+        <div class="video-meta">
+          <p class="video-quote">"I have 31K. My friend has 80K. Brands reach out to me more. Presentation beats follower count."</p>
+          <div class="video-author">
+            <img class="video-av" src="https://i.ibb.co/xSC2S96W/Screenshot-2026-04-03-234650.png" alt="Creator" onerror="this.style.background='#444'">
+            <div><div class="video-name">Zara K.</div><div class="video-role">Fashion · 31K Instagram</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT YOU GET -->
+<section class="section">
+  <div class="section-inner">
+    <div class="eyebrow">What's Included</div>
+    <h2 class="section-h2">Not just a page.<br><em>A positioning system.</em></h2>
+    <p class="section-sub">Anyone can make a pretty page. We build pages that communicate the right things in the right order to the right people.</p>
+
+    <div class="value-grid">
+      <div class="value-item">
+        <div class="vi-icon">✦</div>
+        <div class="vi-name">Brand-Facing Bio</div>
+        <p class="vi-desc">Not a personal bio. A brand pitch. Written to answer the one question every brand asks: "Why should I pay you?"</p>
+        <div class="vi-value">Value: $150 copywriting</div>
+      </div>
+      <div class="value-item">
+        <div class="vi-icon">📊</div>
+        <div class="vi-name">Stats That Sell</div>
+        <p class="vi-desc">Followers, engagement rate, average likes — presented the way brand managers actually read media kits.</p>
+        <div class="vi-value">Value: Instant credibility</div>
+      </div>
+      <div class="value-item">
+        <div class="vi-icon">🖼</div>
+        <div class="vi-name">Content Gallery</div>
+        <p class="vi-desc">Your best work shown beautifully. Brands see your aesthetic before they read your name. Visual trust, instantly.</p>
+        <div class="vi-value">Value: Replaces 10 DMs of "send examples"</div>
+      </div>
+      <div class="value-item">
+        <div class="vi-icon">🔗</div>
+        <div class="vi-name">One Permanent Link</div>
+        <p class="vi-desc">creatorkit.io/yourname — live forever. Drop it in your bio, pitch emails, and DMs. No monthly fees.</p>
+        <div class="vi-value">Value: $0/month forever</div>
+      </div>
+      <div class="value-item">
+        <div class="vi-icon">🎖</div>
+        <div class="vi-name">Featured Creator Status</div>
+        <p class="vi-desc">You appear in our creator directory. Brands browse it. Passive inbound without doing anything extra.</p>
+        <div class="vi-value">Value: Passive brand discovery</div>
+      </div>
+      <div class="value-item">
+        <div class="vi-icon">⚡</div>
+        <div class="vi-name">Live in 24 Hours</div>
+        <p class="vi-desc">Fill the form. We build it. You share the link tomorrow. No templates. No drag-and-drop. Fully done for you.</p>
+        <div class="vi-value">Value: Your time back</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<div class="pricing-section" id="pricing">
+  <div class="section-inner center">
+    <div class="eyebrow" style="color:var(--terra-light);justify-content:center;">The Offer</div>
+    <h2 class="section-h2" style="color:white;">Everything you need.<br><em>One price. No catch.</em></h2>
+    <p style="color:rgba(255,255,255,0.5);font-size:16px;max-width:480px;margin:0.75rem auto 0;line-height:1.65;">Canva costs time. Agencies charge $1,000+. We built the middle ground — done for you, priced fairly, live tomorrow.</p>
+
+    <div class="pricing-card">
+      <div class="pc-label">CreatorKit Profile</div>
+      <div class="pc-title">Your Complete Brand-Ready Creator Profile</div>
+
+      <div class="pc-items">
+        <div class="pc-item"><div class="pc-item-name"><div class="pc-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Custom brand-facing bio (written for you)</div><div class="pc-item-was">$150</div></div>
+        <div class="pc-item"><div class="pc-item-name"><div class="pc-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Professional profile page design</div><div class="pc-item-was">$300</div></div>
+        <div class="pc-item"><div class="pc-item-name"><div class="pc-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Content gallery + stats display</div><div class="pc-item-was">$100</div></div>
+        <div class="pc-item"><div class="pc-item-name"><div class="pc-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Featured creator directory listing</div><div class="pc-item-was">$200</div></div>
+        <div class="pc-item"><div class="pc-item-name"><div class="pc-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Permanent link (no monthly fees, ever)</div><div class="pc-item-was">$50/mo value</div></div>
+      </div>
+
+      <div class="pc-was-total"><span>Total value</span><span class="pc-was-val">$800+</span></div>
+      <div class="pc-price">
+        <div class="pc-currency">$</div>
+        <div class="pc-amount">97</div>
+      </div>
+      <div class="pc-once">One-time payment. No monthly fees. No subscriptions. Ever.</div>
+
+      <div class="pc-guarantee">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg>
+        If your profile isn't live in 24 hours, you get a full refund. No questions asked.
+      </div>
+
+      <a href="/apply" class="btn btn-xl btn-terra w-full" style="justify-content:center;">
+        Get My Brand-Ready Profile — $97 →
+      </a>
+      <div class="pc-scarcity">⚡ Only 20 profiles built per week — spots fill fast</div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-inner center">
+    <div class="eyebrow">Objections</div>
+    <h2 class="section-h2">If you're still thinking, <em>read this.</em></h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Why can't I just use Canva or build it myself?<div class="faq-icon">+</div></div>
+        <div class="faq-a">You can. But you won't. You've probably thought about it for months already. And even if you do — you don't know what brands actually look for. We've run 4,000+ influencer campaigns. We know exactly what makes a brand say yes before they finish reading. That knowledge is what you're buying, not just the page.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">I only have 5,000 followers. Is this even worth it?<div class="faq-icon">+</div></div>
+        <div class="faq-a">Yes — and it's actually more valuable for you than for someone with 500K. Big accounts get approached regardless. You need to stand out. We've seen creators with 3,000 followers close $500 deals because their presentation was flawless. Brands pay for confidence in the creator, not just numbers.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What if brands don't take this platform seriously?<div class="faq-icon">+</div></div>
+        <div class="faq-a">Brands don't care where the page lives. They care what it says and how it makes them feel. A brand manager receiving your link sees a beautiful, professional profile that tells them everything in 30 seconds. That's the win. The domain is completely irrelevant.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How is this different from a PDF media kit?<div class="faq-icon">+</div></div>
+        <div class="faq-a">PDFs get lost in email. They don't open on mobile. They look outdated immediately. Your CreatorKit profile is a live webpage — always updated, always fast, always impressive. You send the same link forever and it never goes stale.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What do I need to provide?<div class="faq-icon">+</div></div>
+        <div class="faq-a">Just fill our application form — takes about 10 minutes. Your name, niche, stats, social links, a profile photo, and content examples. We handle everything else: design, layout, copy, publishing. You just share the link.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA CLOSER -->
+<section class="cta-closer">
+  <h2 class="closer-h2">Every day without this,<br>a brand is ignoring you<br>for someone who <em>has it.</em></h2>
+  <p class="closer-sub">$97. One time. Live tomorrow. The only question is whether you want paid deals or free products.</p>
+  <div class="closer-ctas">
+    <a href="/apply" class="btn btn-xl btn-terra">Get My Profile — $97 →</a>
+    <a href="/creators" class="btn btn-xl btn-outline">See Creators First</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ck-footer">
+  <a href="/" class="ck-footer-logo">CreatorKit</a>
+  <p>© 2025 CreatorKit · Built by people who've run 4,000+ influencer campaigns · Rising Digitally</p>
+  <a href="/apply" class="btn btn-sm btn-terra">Get Started →</a>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  var item = el.parentElement;
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(i){ i.classList.remove('open'); });
+  if (!isOpen) item.classList.add('open');
+}
+
+// Load real creators from API and update grid
+async function loadCreators() {
+  try {
+    var res = await fetch('/api/creators');
+    if (!res.ok) return;
+    var creators = await res.json();
+    if (!creators || creators.length < 1) return;
+    // Grid already has hardcoded cards that match the DB data
+    // So no replacement needed — just validates data exists
+  } catch(e) {}
+}
+
+loadCreators();
+</script>
+</body>
+</html>

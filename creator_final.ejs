@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= creator.name %> — Creator Profile | CreatorKit</title>
+<meta name="description" content="<%= creator.bio ? creator.bio.substring(0, 155) : creator.name + ' is a featured creator on CreatorKit.' %>">
+<link rel="stylesheet" href="/style.css">
+<style>
+
+/* ══ CREATOR PAGE — FINAL VERSION ══ */
+
+/* FULL BLEED HERO — image fills top */
+.cp-hero {
+  margin-top: 64px;
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+
+.cp-hero-bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: brightness(0.55);
+}
+
+.cp-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(26,26,24,0.1) 0%,
+    rgba(26,26,24,0.3) 50%,
+    rgba(26,26,24,0.92) 100%
+  );
+}
+
+.cp-hero-content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 0 5vw 3rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.cp-hero-left {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.75rem;
+}
+
+.cp-avatar-wrap { position: relative; flex-shrink: 0; }
+
+.cp-avatar {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 4px solid white;
+  object-fit: cover;
+  display: block;
+  background: var(--charcoal-3);
+}
+
+.cp-avatar-ring {
+  position: absolute; inset: -5px;
+  border-radius: 50%;
+  border: 2px solid rgba(196,97,58,0.6);
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; box-shadow: 0 0 16px rgba(196,97,58,0.4); }
+}
+
+.cp-verified-stamp {
+  position: absolute;
+  bottom: 2px; right: 2px;
+  width: 30px; height: 30px;
+  background: var(--sage);
+  border-radius: 50%;
+  border: 3px solid white;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.cp-verified-stamp svg { width: 14px; height: 14px; fill: none; stroke: white; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.cp-identity {}
+
+.cp-name {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 700;
+  color: white;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 5px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.cp-featured-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(74,124,89,0.25);
+  border: 1px solid rgba(74,124,89,0.4);
+  color: #6ee7a0;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 100px;
+  white-space: nowrap;
+}
+
+.cp-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cp-niche-badge {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.8);
+  font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.cp-hero-right {}
+
+/* QUICK PITCH — below hero */
+.cp-pitch-strip {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 1.75rem 5vw;
+}
+
+.cp-pitch-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.cp-pitch-quote {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2vw, 20px);
+  font-style: italic;
+  color: var(--charcoal);
+  max-width: 640px;
+  line-height: 1.5;
+  padding-left: 1rem;
+  border-left: 3px solid var(--terra);
+}
+
+/* STATS BAR */
+.cp-stats-bar {
+  background: var(--charcoal);
+  padding: 0;
+  display: flex;
+}
+
+.cp-stat {
+  flex: 1;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  transition: background 0.2s;
+}
+
+.cp-stat:last-child { border-right: none; }
+.cp-stat:hover { background: rgba(255,255,255,0.04); }
+
+.cp-stat-val {
+  font-family: var(--font-display);
+  font-size: 34px; font-weight: 700;
+  color: white; display: block; line-height: 1;
+}
+
+.cp-stat-lbl {
+  font-size: 11px; color: rgba(255,255,255,0.4);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  display: block; margin-top: 5px;
+}
+
+.cp-stat-platform {
+  font-size: 12px; color: var(--terra-light);
+  display: block; margin-top: 3px; font-weight: 600;
+}
+
+/* BODY LAYOUT */
+.cp-body {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 3.5rem 5vw 5rem;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* SECTION TITLE */
+.cp-section-title {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.cp-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* BIO */
+.cp-bio {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 400;
+  line-height: 1.8; color: var(--charcoal); font-style: italic;
+  margin-bottom: 3rem;
+}
+
+/* GALLERY */
+.cp-gallery {
+  margin-bottom: 3rem;
+}
+
+.cp-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.cp-gallery-grid .gallery-large {
+  grid-column: 1 / -1;
+}
+
+.cp-gallery-item {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--cream-200);
+  cursor: pointer;
+  position: relative;
+}
+
+.cp-gallery-item img {
+  width: 100%; display: block;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.cp-gallery-item.gallery-large img { height: 280px; }
+.cp-gallery-item:not(.gallery-large) img { height: 180px; }
+
+.cp-gallery-item:hover img { transform: scale(1.04); }
+
+.cp-gallery-overlay {
+  position: absolute; inset: 0;
+  background: rgba(26,26,24,0.35);
+  opacity: 0; transition: opacity 0.3s;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 14px;
+}
+
+.cp-gallery-item:hover .cp-gallery-overlay { opacity: 1; }
+.cp-gallery-overlay svg { width: 28px; height: 28px; stroke: white; fill: none; stroke-width: 1.5; }
+
+/* VIDEO */
+.cp-video {
+  margin-bottom: 3rem;
+}
+
+.cp-video-embed {
+  aspect-ratio: 16/9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--charcoal);
+  box-shadow: 0 4px 20px rgba(26,26,24,0.12);
+}
+
+.cp-video-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+
+/* BRANDS */
+.cp-brands {
+  margin-bottom: 3rem;
+}
+
+.cp-brands-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.cp-brand-pill {
+  background: var(--cream-100);
+  border: 1px solid var(--border-md);
+  color: var(--charcoal-3);
+  font-size: 13px; font-weight: 600;
+  padding: 8px 18px; border-radius: 100px;
+}
+
+/* COLLAB */
+.cp-collab { margin-bottom: 3rem; }
+.cp-collab-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.cp-collab-tag {
+  background: var(--cream-100);
+  border: 1px solid var(--border-md);
+  color: var(--charcoal-3);
+  font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 100px;
+  transition: all 0.2s;
+}
+.cp-collab-tag:hover { border-color: var(--terra); color: var(--terra); background: var(--terra-bg); }
+
+/* ══ SIDEBAR ══ */
+.cp-sidebar {}
+
+/* FEATURED PANEL */
+.cp-featured-panel {
+  background: var(--charcoal);
+  border-radius: 22px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cp-featured-panel::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 160px; height: 160px;
+  background: radial-gradient(ellipse at center, rgba(196,97,58,0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.fp-shield {
+  width: 48px; height: 48px;
+  background: var(--terra);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+  position: relative; z-index: 1;
+}
+
+.fp-shield svg { width: 24px; height: 24px; fill: white; }
+
+.fp-title {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 600;
+  color: white; margin-bottom: 5px;
+  position: relative; z-index: 1;
+}
+
+.fp-desc {
+  font-size: 13px; color: rgba(255,255,255,0.55);
+  line-height: 1.55; margin-bottom: 1.25rem;
+  position: relative; z-index: 1;
+}
+
+.fp-cert {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1rem;
+  position: relative; z-index: 1;
+}
+
+.fp-cert-row { margin-bottom: 8px; }
+.fp-cert-label { font-size: 10px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.1em; }
+.fp-cert-value { font-size: 12px; color: rgba(255,255,255,0.6); font-family: monospace; margin-top: 2px; }
+
+/* CONTACT */
+.cp-contact-card {
+  background: white;
+  border: 1px solid var(--border-md);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(26,26,24,0.05);
+}
+
+.cp-contact-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cp-contact-body { padding: 0.75rem 1.5rem 1.25rem; }
+
+.cp-contact-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none; color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.cp-contact-link:last-child { border-bottom: none; }
+.cp-contact-link:hover { color: var(--charcoal); }
+
+.cp-ci {
+  width: 34px; height: 34px;
+  background: var(--cream-100);
+  border: 1px solid var(--border-md);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background 0.2s;
+}
+
+.cp-contact-link:hover .cp-ci { background: var(--cream-200); }
+.cp-ci svg { width: 14px; height: 14px; stroke: var(--text-secondary); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cp-contact-link:hover .cp-ci svg { stroke: var(--terra); }
+
+.cp-ct-type { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.cp-ct-val { font-size: 13px; font-weight: 600; }
+
+/* UPSELL */
+.cp-upsell {
+  background: var(--cream-100);
+  border: 1px solid var(--border-md);
+  border-radius: 18px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.cp-upsell-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--charcoal); margin-bottom: 0.5rem; }
+.cp-upsell-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.5; }
+
+/* LIGHTBOX */
+.lightbox { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(26,26,24,0.95); align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+.lightbox.open { display: flex; }
+.lb-img { max-width: 90vw; max-height: 88vh; object-fit: contain; border-radius: 16px; }
+.lb-close { position: absolute; top: 1.5rem; right: 1.5rem; width: 44px; height: 44px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lb-close svg { width: 17px; height: 17px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+/* CTA STRIP */
+.cp-cta-strip { background: var(--terra); padding: 3.5rem 5vw; text-align: center; }
+.cp-cta-h2 { font-family: var(--font-display); font-size: clamp(26px, 4vw, 42px); font-weight: 700; color: white; margin-bottom: 0.75rem; }
+.cp-cta-sub { font-size: 15px; color: rgba(255,255,255,0.75); margin-bottom: 1.75rem; }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  .cp-hero { height: 360px; }
+  .cp-hero-content { padding: 0 1.5rem 2rem; }
+  .cp-avatar { width: 80px; height: 80px; }
+  .cp-name { font-size: 26px; }
+  .cp-stats-bar { flex-wrap: wrap; }
+  .cp-stat { min-width: 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .cp-body { grid-template-columns: 1fr; gap: 2rem; }
+  .cp-gallery-item.gallery-large img { height: 200px; }
+  .cp-pitch-inner { flex-direction: column; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="ck-nav">
+  <a href="/" class="ck-logo"><div class="ck-logo-dot"></div>CreatorKit</a>
+  <ul class="ck-nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/creators">Creators</a></li>
+  </ul>
+  <div class="ck-nav-right">
+    <a href="/apply" class="btn btn-md btn-terra">Get My Profile →</a>
+  </div>
+</nav>
+
+<!-- FULL BLEED HERO -->
+<div class="cp-hero">
+  <% if (creator.profile_image) { %>
+    <img class="cp-hero-bg" src="<%= creator.profile_image %>" alt="<%= creator.name %>">
+  <% } %>
+  <div class="cp-hero-overlay"></div>
+
+  <div class="cp-hero-content">
+    <div class="cp-hero-left">
+      <div class="cp-avatar-wrap">
+        <div class="cp-avatar-ring"></div>
+        <% if (creator.profile_image) { %>
+          <img class="cp-avatar" src="<%= creator.profile_image %>" alt="<%= creator.name %>" onerror="this.style.background='var(--charcoal-3)'">
+        <% } else { %>
+          <div class="cp-avatar" style="display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:36px;font-weight:700;color:rgba(255,255,255,0.5);">
+            <%= creator.name.charAt(0).toUpperCase() %>
+          </div>
+        <% } %>
+        <div class="cp-verified-stamp">
+          <svg viewBox="0 0 16 16"><polyline points="3,8 6.5,11.5 13,4.5"/></svg>
+        </div>
+      </div>
+
+      <div class="cp-identity">
+        <div class="cp-name">
+          <%= creator.name %>
+          <span class="cp-featured-tag">✓ Featured Creator</span>
+        </div>
+        <div class="cp-sub">
+          @<%= creator.username %>
+          <% if (creator.location) { %><span>·</span><span><%= creator.location %></span><% } %>
+          <% if (creator.niche) { %><span class="cp-niche-badge"><%= creator.niche %></span><% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="cp-hero-right">
+      <% if (creator.email) { %>
+        <a href="mailto:<%= creator.email %>" class="btn btn-lg btn-terra">Work With Me</a>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<!-- PITCH STRIP -->
+<% if (creator.bio) { %>
+<div class="cp-pitch-strip">
+  <div class="cp-pitch-inner">
+    <blockquote class="cp-pitch-quote">
+      "<%= creator.bio.length > 180 ? creator.bio.substring(0, 180) + '…' : creator.bio %>"
+    </blockquote>
+    <% if (creator.email) { %>
+      <a href="mailto:<%= creator.email %>" class="btn btn-md btn-terra" style="white-space:nowrap;flex-shrink:0;">Collaborate →</a>
+    <% } %>
+  </div>
+</div>
+<% } %>
+
+<!-- STATS BAR -->
+<% if (creator.stats && creator.stats.length > 0) { %>
+<div class="cp-stats-bar">
+  <% for (var si = 0; si < creator.stats.length; si++) { var s = creator.stats[si]; %>
+    <div class="cp-stat">
+      <span class="cp-stat-val"><%= s.followers || '—' %></span>
+      <span class="cp-stat-lbl">Followers</span>
+      <span class="cp-stat-platform"><%= s.platform %></span>
+    </div>
+    <% if (s.engagementRate) { %>
+    <div class="cp-stat">
+      <span class="cp-stat-val"><%= s.engagementRate %></span>
+      <span class="cp-stat-lbl">Eng. Rate</span>
+      <span class="cp-stat-platform"><%= s.platform %></span>
+    </div>
+    <% } %>
+    <% if (s.avgLikes) { %>
+    <div class="cp-stat">
+      <span class="cp-stat-val"><%= s.avgLikes %></span>
+      <span class="cp-stat-lbl">Avg. Likes</span>
+      <span class="cp-stat-platform"><%= s.platform %></span>
+    </div>
+    <% } %>
+  <% } %>
+</div>
+<% } %>
+
+<!-- BODY -->
+<div class="cp-body">
+
+  <!-- LEFT COLUMN -->
+  <div>
+
+    <!-- FULL BIO -->
+    <% if (creator.bio) { %>
+    <div style="margin-bottom:3rem;">
+      <div class="cp-section-title">About</div>
+      <p class="cp-bio"><%= creator.bio %></p>
+    </div>
+    <% } %>
+
+    <!-- GALLERY -->
+    <div id="gallery-section" class="cp-gallery" style="display:none;">
+      <div class="cp-section-title">Content Gallery</div>
+      <div class="cp-gallery-grid" id="gallery-grid"></div>
+    </div>
+
+    <!-- VIDEO -->
+    <% if (creator.video_url) { %>
+    <div class="cp-video">
+      <div class="cp-section-title">Featured Video</div>
+      <div class="cp-video-embed">
+        <iframe src="<%= creator.video_url %>"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+    <% } %>
+
+    <!-- BRANDS WORKED WITH -->
+    <div class="cp-brands">
+      <div class="cp-section-title">Open To Working With</div>
+      <div class="cp-brands-row">
+        <span class="cp-brand-pill">Beauty & Skincare</span>
+        <span class="cp-brand-pill">Fashion & Lifestyle</span>
+        <span class="cp-brand-pill">Health & Wellness</span>
+        <span class="cp-brand-pill">Food & Beverage</span>
+        <span class="cp-brand-pill">Travel & Hospitality</span>
+        <span class="cp-brand-pill">Tech & Apps</span>
+      </div>
+    </div>
+
+    <!-- COLLAB TYPES -->
+    <% if (creator.collab_types && creator.collab_types.length > 0) { %>
+    <div class="cp-collab">
+      <div class="cp-section-title">Collaboration Types</div>
+      <div class="cp-collab-tags">
+        <% for (var ci = 0; ci < creator.collab_types.length; ci++) { %>
+          <span class="cp-collab-tag"><%= creator.collab_types[ci] %></span>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="cp-sidebar">
+
+    <!-- FEATURED PANEL -->
+    <div class="cp-featured-panel">
+      <div class="fp-shield">
+        <svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg>
+      </div>
+      <div class="fp-title">Featured Creator</div>
+      <p class="fp-desc">This profile has been reviewed and featured by the CreatorKit team. Quality verified.</p>
+      <div class="fp-cert">
+        <div class="fp-cert-row">
+          <div class="fp-cert-label">Profile ID</div>
+          <div class="fp-cert-value" id="cert-id">Loading…</div>
+        </div>
+        <div class="fp-cert-row">
+          <div class="fp-cert-label">Member Since</div>
+          <div class="fp-cert-value" id="member-since">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="cp-contact-card" id="contact-card" style="display:none;">
+      <div class="cp-contact-header">Contact & Socials</div>
+      <div class="cp-contact-body" id="contact-body"></div>
+    </div>
+
+    <!-- SHARE -->
+    <div style="margin-bottom:1.25rem;">
+      <button class="btn btn-md btn-ghost w-full" onclick="shareProfile()">Share This Profile</button>
+      <div class="alert alert-success mt-sm" id="share-msg">Link copied to clipboard!</div>
+    </div>
+
+    <!-- UPSELL -->
+    <div class="cp-upsell">
+      <div class="cp-upsell-title">Want a profile like this?</div>
+      <p class="cp-upsell-sub">Get your brand-ready creator profile live in 24 hours. $97, one time.</p>
+      <a href="/apply" class="btn btn-md btn-terra w-full" style="justify-content:center;">Get Mine — $97 →</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<div class="cp-cta-strip">
+  <div class="cp-cta-h2">Ready to look like this?</div>
+  <p class="cp-cta-sub">Get your brand-ready creator profile live in 24 hours. $97, one time, no monthly fees.</p>
+  <a href="/apply" class="btn btn-xl btn-dark">Get My Profile →</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="ck-footer">
+  <a href="/" class="ck-footer-logo">CreatorKit</a>
+  <p>© 2025 CreatorKit · Built by people who've run 4,000+ campaigns</p>
+  <a href="/apply" class="btn btn-sm btn-terra">Get Started →</a>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLb(event)">
+  <button class="lb-close" onclick="document.getElementById('lightbox').classList.remove('open')">
+    <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <img class="lb-img" id="lb-img" src="" alt="">
+</div>
+
+<script>
+var IMAGES = <%- JSON.stringify(creator.images || []) %>;
+var EMAIL    = <%- creator.email    ? JSON.stringify(creator.email)    : 'null' %>;
+var PHONE    = <%- creator.phone    ? JSON.stringify(creator.phone)    : 'null' %>;
+var INSTAGRAM= <%- creator.instagram? JSON.stringify(creator.instagram): 'null' %>;
+var TIKTOK   = <%- creator.tiktok   ? JSON.stringify(creator.tiktok)   : 'null' %>;
+var YOUTUBE  = <%- creator.youtube  ? JSON.stringify(creator.youtube)  : 'null' %>;
+var WEBSITE  = <%- creator.website  ? JSON.stringify(creator.website)  : 'null' %>;
+var CREATED  = <%- creator.created_at? JSON.stringify(creator.created_at): 'null' %>;
+
+// Cert ID
+document.getElementById('cert-id').textContent = 'CK-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+
+// Member since
+if (CREATED) {
+  var d = new Date(CREATED);
+  document.getElementById('member-since').textContent = d.toLocaleDateString('en-US', {month: 'long', year: 'numeric'});
+}
+
+// Gallery — with first image large
+function renderGallery() {
+  if (!IMAGES || !IMAGES.length) return;
+  var section = document.getElementById('gallery-section');
+  var grid = document.getElementById('gallery-grid');
+  section.style.display = 'block';
+  var loaded = 0;
+
+  IMAGES.forEach(function(url, i) {
+    if (!url || !url.trim()) return;
+
+    var item = document.createElement('div');
+    item.className = 'cp-gallery-item' + (i === 0 ? ' gallery-large' : '');
+    item.style.display = 'none';
+
+    var overlay = document.createElement('div');
+    overlay.className = 'cp-gallery-overlay';
+    overlay.innerHTML = '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+
+    var img = document.createElement('img');
+    img.alt = 'Content ' + (i + 1);
+
+    img.onload = function() {
+      item.style.display = 'block';
+      loaded++;
+      item.addEventListener('click', function() { openLb(url); });
+    };
+
+    img.onerror = function() { item.remove(); };
+    img.src = url;
+
+    item.appendChild(img);
+    item.appendChild(overlay);
+    grid.appendChild(item);
+  });
+}
+
+// Contact
+function renderContact() {
+  var links = [];
+
+  if (EMAIL) links.push({
+    label: 'Email', value: EMAIL, href: 'mailto:' + EMAIL,
+    icon: '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>'
+  });
+  if (INSTAGRAM) links.push({
+    label: 'Instagram', value: '@' + INSTAGRAM.replace('@', ''),
+    href: 'https://instagram.com/' + INSTAGRAM.replace('@', ''),
+    icon: '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>'
+  });
+  if (TIKTOK) links.push({
+    label: 'TikTok', value: '@' + TIKTOK.replace('@', ''),
+    href: 'https://tiktok.com/@' + TIKTOK.replace('@', ''),
+    icon: '<svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>'
+  });
+  if (YOUTUBE) links.push({
+    label: 'YouTube', value: YOUTUBE,
+    href: YOUTUBE.startsWith('http') ? YOUTUBE : 'https://youtube.com/' + YOUTUBE,
+    icon: '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><polygon points="10,9 15,12 10,15" fill="currentColor" stroke="none"/></svg>'
+  });
+  if (WEBSITE) links.push({
+    label: 'Website', value: WEBSITE.replace(/https?:\/\//, ''),
+    href: WEBSITE.startsWith('http') ? WEBSITE : 'https://' + WEBSITE,
+    icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>'
+  });
+  if (PHONE) links.push({
+    label: 'Phone', value: PHONE,
+    href: 'tel:' + PHONE,
+    icon: '<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 013 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6z"/></svg>'
+  });
+
+  if (links.length > 0) {
+    document.getElementById('contact-card').style.display = 'block';
+    document.getElementById('contact-body').innerHTML = links.map(function(l) {
+      return '<a class="cp-contact-link" href="' + l.href + '" target="_blank" rel="noopener">' +
+        '<div class="cp-ci">' + l.icon + '</div>' +
+        '<div><div class="cp-ct-type">' + l.label + '</div><div class="cp-ct-val">' + l.value + '</div></div>' +
+      '</a>';
+    }).join('');
+  }
+}
+
+function openLb(url) {
+  document.getElementById('lb-img').src = url;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLb(e) {
+  if (e.target === document.getElementById('lightbox')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+function shareProfile() {
+  navigator.clipboard.writeText(window.location.href).then(function() {
+    var el = document.getElementById('share-msg');
+    el.classList.add('show');
+    setTimeout(function() { el.classList.remove('show'); }, 2500);
+  });
+}
+
+renderGallery();
+renderContact();
+</script>
+</body>
+</html>
